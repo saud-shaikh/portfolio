@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saud Shaikh - LangChain Deployed Engineer Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 60px 0;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .contact-item {
+            background: rgba(255,255,255,0.1);
+            padding: 8px 16px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .section {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.1);
+        }
+        
+        .section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: #60a5fa;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+        }
+        
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+        
+        .project-card {
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(59, 130, 246, 0.15);
+        }
+        
+        .project-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #60a5fa;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+        
+        .tech-tag {
+            background: linear-gradient(135deg, #1e293b, #374151);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+        
+        .metric-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .skill-category {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        
+        .skill-category h3 {
+            color: #60a5fa;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .skill-item {
+            background: rgba(59, 130, 246, 0.1);
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        
+        .cta {
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.5rem; }
+            .header p { font-size: 1.2rem; }
+            .contact-info { flex-direction: column; align-items: center; }
+            .section { padding: 25px; }
+            .project-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>Saud Shaikh</h1>
+                <p>Customer Obsessed AI & Data Science Professional</p>
+                <div class="contact-info">
+                    <div class="contact-item">📧 saud.shaikh2023@gmail.com</div>
+                    <div class="contact-item">📱 217-200-2782</div>
+                    <div class="contact-item">🔗 <a href="https://www.linkedin.com/in/saud-shaikh-415a501aa/" target="_blank" style="color: inherit; text-decoration: none;">LinkedIn Profile</a></div>
+                </div>
+            </div>
+        </header>
+
+        <section class="section">
+            <h2><span class="icon">🎯</span>LangChain Expertise & Impact</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 25px;">
+                Proven track record of deploying <span class="highlight">LangChain and LangGraph</span> frameworks at enterprise scale, 
+                orchestrating complex AI systems that serve 500+ users and generate millions in business value.
+            </p>
+            
+            <div class="metrics">
+                <div class="metric-card">
+                    <div class="metric-value">10+</div>
+                    <div class="metric-label">Enterprise GenAI Solutions</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">$8M+</div>
+                    <div class="metric-label">Strategic RFPs Led</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">500+</div>
+                    <div class="metric-label">Active Users Served</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">85%</div>
+                    <div class="metric-label">Latency Reduction</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2><span class="icon">🚀</span>Key LangChain Projects</h2>
+            
+            <div class="project-grid">
+                <div class="project-card">
+                    <div class="project-title">Enterprise Agentic AI Platform</div>
+                    <p>Designed an Agentic AI chatbot using Databricks and <strong>LangGraph</strong>, boosting stakeholder decision speed by 5x. Implemented complex orchestration workflows with multiple agents for document processing and analysis.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">LangGraph</span>
+                        <span class="tech-tag">Databricks</span>
+                        <span class="tech-tag">Azure OpenAI</span>
+                        <span class="tech-tag">Python</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-title">Full-Stack Azure Copilot Agent</div>
+                    <p>Led cross-functional team to build end-to-end fine-tuning pipelines with <strong>LangChain</strong> orchestration, serving 500+ users with 95% uptime. Reduced processing latency by 85% through optimized agent workflows.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">LangChain</span>
+                        <span class="tech-tag">MS Copilot</span>
+                        <span class="tech-tag">Docker</span>
+                        <span class="tech-tag">CI/CD</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-title">Multi-Enterprise GenAI Platform</div>
+                    <p>Architected GenAI platforms across 5+ enterprises using <strong>LangChain</strong> for scalable AI deployments. Aligned system design with governance policies and client KPIs for compliant enterprise adoption.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">LangChain</span>
+                        <span class="tech-tag">RAG</span>
+                        <span class="tech-tag">Prompt Engineering</span>
+                        <span class="tech-tag">Azure</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-title">GenAI Market Mix Modeling</div>
+                    <p>Developed AI-fueled media mix models with privacy-first design using <strong>LangChain</strong> for data orchestration. Increased ROI by 20% through model-driven allocation and experimentation.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">LangChain</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">SQL</span>
+                        <span class="tech-tag">Tableau</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2><span class="icon">⚡</span>Core Competencies</h2>
+            
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>LangChain Ecosystem</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">LangChain</span>
+                        <span class="skill-item">LangGraph</span>
+                        <span class="skill-item">Agentic AI</span>
+                        <span class="skill-item">RAG Systems</span>
+                        <span class="skill-item">Agent Orchestration</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>AI/ML Deployment</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">GenAI Frameworks</span>
+                        <span class="skill-item">LLM Fine-tuning</span>
+                        <span class="skill-item">Prompt Engineering</span>
+                        <span class="skill-item">Model Optimization</span>
+                        <span class="skill-item">MLOps</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Cloud & Infrastructure</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">AWS</span>
+                        <span class="skill-item">Azure</span>
+                        <span class="skill-item">Databricks</span>
+                        <span class="skill-item">Docker</span>
+                        <span class="skill-item">CI/CD</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Program Management</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">Cross-functional Leadership</span>
+                        <span class="skill-item">Stakeholder Engagement</span>
+                        <span class="skill-item">Agile Scrum</span>
+                        <span class="skill-item">Technical Consulting</span>
+                        <span class="skill-item">Enterprise Strategy</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2><span class="icon">📊</span>Business Impact & Results</h2>
+            
+            <div style="display: grid; gap: 20px;">
+                <div style="background: rgba(15, 23, 42, 0.6); padding: 20px; border-radius: 12px; border-left: 4px solid #3b82f6;">
+                    <h3 style="color: #60a5fa; margin-bottom: 10px;">Strategic Leadership</h3>
+                    <p>Led development of strategic RFPs worth <strong>$8M+</strong> for Fortune 500 clients, crafting roadmaps focused on data democratization and AI adoption strategies using LangChain frameworks.</p>
+                </div>
+                
+                <div style="background: rgba(15, 23, 42, 0.6); padding: 20px; border-radius: 12px; border-left: 4px solid #8b5cf6;">
+                    <h3 style="color: #60a5fa; margin-bottom: 10px;">Technical Excellence</h3>
+                    <p>Delivered enterprise-ready GenAI solutions with <strong>95% model uptime</strong> in production, leveraging LangChain for complex agent orchestration and workflow management.</p>
+                </div>
+                
+                <div style="background: rgba(15, 23, 42, 0.6); padding: 20px; border-radius: 12px; border-left: 4px solid #06b6d4;">
+                    <h3 style="color: #60a5fa; margin-bottom: 10px;">Cross-functional Impact</h3>
+                    <p>Secured <strong>$4.3M in executive buy-in</strong> for applied AI projects by demonstrating measurable business value through LangChain-powered solutions and strategic alignment.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2><span class="icon">☕</span>Beyond the Code</h2>
+            <p style="font-size: 1.1rem; line-height: 1.7;">
+                When I'm not architecting AI solutions or talking to customers, you'll find me perfecting my <span class="highlight">barista-level coffee brewing</span>, 
+                experimenting with new recipes in the kitchen, <span class="highlight">hosting memorable events</span> for friends and colleagues, 
+                or discovering emerging artists at live concerts. I believe that creativity and attention to detail in personal pursuits 
+                directly translate to innovative problem-solving in professional environments.
+            </p>
+            
+            <div style="display: flex; justify-content: space-around; margin-top: 25px; flex-wrap: wrap; gap: 15px;">
+                <div style="text-align: center; background: rgba(15, 23, 42, 0.6); padding: 15px; border-radius: 12px; border: 1px solid rgba(59, 130, 246, 0.2); min-width: 140px;">
+                    <div style="font-size: 2rem; margin-bottom: 5px;">☕</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8;">Coffee Brewing</div>
+                </div>
+                <div style="text-align: center; background: rgba(15, 23, 42, 0.6); padding: 15px; border-radius: 12px; border: 1px solid rgba(59, 130, 246, 0.2); min-width: 140px;">
+                    <div style="font-size: 2rem; margin-bottom: 5px;">👨‍🍳</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8;">Culinary Arts</div>
+                </div>
+                <div style="text-align: center; background: rgba(15, 23, 42, 0.6); padding: 15px; border-radius: 12px; border: 1px solid rgba(59, 130, 246, 0.2); min-width: 140px;">
+                    <div style="font-size: 2rem; margin-bottom: 5px;">🎉</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8;">Event Hosting</div>
+                </div>
+                <div style="text-align: center; background: rgba(15, 23, 42, 0.6); padding: 15px; border-radius: 12px; border: 1px solid rgba(59, 130, 246, 0.2); min-width: 140px;">
+                    <div style="font-size: 2rem; margin-bottom: 5px;">🎵</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8;">Live Music</div>
+                </div>
+            </div>
+
+        <div class="cta">
+            <a href="mailto:saud.shaikh2023@gmail.com" class="cta-button">
+                Let's Build the Future of AI Together
+            </a>
+        </div>
+    </div>
+</body>
+</html>
